@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Risteily 2026 - Syöksysämpylän Reissu</title>
+    <style>
+        :root {
+            --sea-blue: #0056b3;
+            --warning-orange: #ff9800;
+            --pig-pink: #fce4ec;
+        }
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(180deg, #002147 0%, #004b93 100%);
+            color: #333;
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 900px;
+            background: white;
+            margin: 0 auto;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+        }
+        h1, h2, h3 {
+            text-align: center;
+            color: var(--sea-blue);
+        }
+        
+        /* Miehistö-tyylit */
+        .crew-section {
+            margin: 30px 0;
+            padding: 20px;
+            background: #f0f7ff;
+            border-radius: 15px;
+            border: 2px solid var(--sea-blue);
+        }
+        .crew-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        .crew-card {
+            text-align: center;
+            background: white;
+            padding: 10px;
+            border-radius: 12px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+        .crew-card:hover {
+            transform: scale(1.05) rotate(1deg);
+        }
+        .crew-card img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--sea-blue);
+            margin-bottom: 8px;
+            background-color: #eee;
+        }
+        .crew-name { font-weight: bold; display: block; color: var(--sea-blue); }
+        .crew-role { font-size: 0.75em; color: #777; font-style: italic; }
+
+        .car-image-container {
+            text-align: center;
+            margin: 20px 0;
+        }
+        .car-image-container img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 15px;
+            border: 5px solid #eee;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        .countdown {
+            background: #f1f8ff;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 1.2em;
+            margin-bottom: 20px;
+            border: 2px solid var(--sea-blue);
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 30px;
+        }
+        th {
+            background: var(--sea-blue);
+            color: white;
+            padding: 12px;
+        }
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #eee;
+        }
+        .day-title {
+            background: #e3f2fd;
+            font-weight: bold;
+        }
+        .highlight {
+            background: #fff9c4;
+            font-weight: bold;
+        }
+        .info-box {
+            background: #fff3e0;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 5px solid var(--warning-orange);
+            margin-top: 20px;
+        }
+        .pig-section {
+            background: var(--pig-pink);
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 5px solid #f06292;
+            margin-top: 20px;
+            text-align: center;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            font-style: italic;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>🚢 RISTEILY 2026 🚢</h1>
+    
+    <div class="countdown" id="timer">Lasketaan lähtöön...</div>
+
+    <div class="crew-section">
+        <h2>🛳️ Legendaarinen Miehistö</h2>
+        <div class="crew-grid">
+            <div class="crew-card">
+                <img src="Daniel.png" alt="Daniel">
+                <span class="crew-name">Daniel</span>
+                <span class="crew-role">Matkan johtaja</span>
+            </div>
+            <div class="crew-card">
+                <img src="Miisa.png" alt="Miisa">
+                <span class="crew-name">Miisa</span>
+                <span class="crew-role">Viihdevastaava</span>
+            </div>
+            <div class="crew-card">
+                <img src="Joonas.png" alt="Joonas">
+                <span class="crew-name">Joonas</span>
+                <span class="crew-role">Kiintiö homo</span>
+            </div>
+            <div class="crew-card">
+                <img src="Joanna.png" alt="Joanna">
+                <span class="crew-name">Joanna</span>
+                <span class="crew-role">Virallinen valvoja</span>
+            </div>
+            <div class="crew-card">
+                <img src="Fanni.png" alt="Fanni">
+                <span class="crew-name">Fanni</span>
+                <span class="crew-role">Sikaosaston edustaja</span>
+            </div>
+            <div class="crew-card">
+                <img src="Kaisla.png" alt="Kaisla">
+                <span class="crew-name">Kaisla</span>
+                <span class="crew-role">Somemanageri</span>
+            </div>
+            <div class="crew-card">
+                <img src="Elia.png" alt="Elia">
+                <span class="crew-name">Elia</span>
+                <span class="crew-role">Kiintiö musta</span>
+            </div>
+        </div>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Aika</th>
+                <th>Suunnitelma</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr class="day-title"><td colspan="2">PERJANTAI 3.4.</td></tr>
+            <tr><td>07:00</td><td>🚗 Lähtö Ylivieskasta</td></tr>
+            <tr><td>07:30</td><td>📍 Nivala (Kyytiläisten nouto)</td></tr>
+            <tr><td>11:00</td><td>🍔 Ruoka/Pissatauko (esim. Alavus ABC)</td></tr>
+            <tr><td>12:30</td><td>🏢 Tampere (Viimeinen kyytiläinen)</td></tr>
+            <tr><td>16:00</td><td>⚓ Katajanokan terminaali</td></tr>
+            <tr class="highlight"><td>17:00 – 10:00</td><td>✨ Elämän parasta aikaa mahtavassa seurassa! ✨</td></tr>
+            
+            <tr class="day-title"><td colspan="2">LAUANTAI 4.4.</td></tr>
+            <tr><td>10:00</td><td>🇸🇪 Tukholma (maihinnousu)</td></tr>
+            <tr><td>10:00 - 16:00</td><td>🏙️ 6h vapaata seikkailua kaupungilla</td></tr>
+            <tr><td>17:00</td><td>⛴️ Paatti lähtee kohti Suomea</td></tr>
+            
+            <tr class="day-title"><td colspan="2">SUNNUNTAI 5.4.</td></tr>
+            <tr><td>10:00</td><td>🇫🇮 Helsinki (saapuminen)</td></tr>
+            <tr><td>10:30 -></td><td>🏠 Kotimatka alkaa</td></tr>
+        </tbody>
+    </table>
+
+    <div class="info-box">
+        <h3>⚠️ Lisätietoja kuljettajille</h3>
+        <p><strong>VAROITUS:</strong> Alla oleva Syöksysämpylä, jolla matkaa taitamme, saattaa aiheuttaa muissa tienkäyttäjissä suurta kateutta ja alemmuuskomplekseja. Lisäksi vaihteisto saattaa pienillä vaihteilla ajaessa mennä vikatilaan.</p>
+
+        <p><strong>Kuvassa ei ole oma syöksysämpylämme vaan vastaava</strong><br></p>
+        <div class="car-image-container">
+            <img src="kuva.jpg" alt="Syöksysämpylä valmiina matkaan">
+            <p><em>Reissun virallinen menopeli: Syöksysämpylä</em></p>
+        </div>
+    </div>
+
+    <div class="pig-section">
+        <h3>🐷 Sikaosasto</h3>
+        <p>Huomio! Sikaosastolle matkustajat valitaan perinteitä kunnioittaen joko <strong>vapaaehtoisuuden</strong> tai äärimmäisen reilun <strong>arvonnan</strong> perusteella. Paikkoja rajoitetusti!</p>
+    </div>
+
+    <div class="footer">
+        "Matka on tärkeämpi kuin päämäärä – varsinkin jos Syöksysämpylä kestää perille asti."
+    </div>
+</div>
+
+<script>
+    const countDownDate = new Date("April 3, 2026 07:00:00").getTime();
+
+    const x = setInterval(function() {
+        const now = new Date().getTime();
+        const distance = countDownDate - now;
+
+        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+        document.getElementById("timer").innerHTML = "Lähtöön: " + days + "pv " + hours + "t "
+        + minutes + "m " + seconds + "s ";
+
+        if (distance < 0) {
+            clearInterval(x);
+            document.getElementById("timer").innerHTML = "SYÖKSYSÄMPYLÄ ON LIIKKEELLÄ! 🏎️";
+        }
+    }, 1000);
+</script>
+
+</body>
+</html>
